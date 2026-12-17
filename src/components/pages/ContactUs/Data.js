@@ -1,4 +1,4 @@
 export const ContactMast = {
-    title: 'ContactUs'
+    title: 'Contact Us'
 }
 
