@@ -1,0 +1,48 @@
+# Dependabot v2 Configuration (OWASP A03:2025)
+# Enforces 7-day cooldown on routine minor/patch updates to mitigate zero-day package
+# takeovers while GitHub Dependabot Security Updates patch confirmed CVEs immediately.
+# Major-version upgrades are ignored by default and handled intentionally on dedicated branches.
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]
+    labels:
+      - "dependencies"
+      - "ci"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      non-major-production:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
+      non-major-development:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+    labels:
+      - "dependencies"
+      - "security"
